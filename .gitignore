@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Practice keys. Never commit them, not even worthless ones.
+practice-run.json
+visa-practice-run.json
+.env*

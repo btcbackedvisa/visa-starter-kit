@@ -1,0 +1,24 @@
+{
+  "name": "bitcoin-backed-visa",
+  "version": "0.1.0",
+  "description": "A time-locked Bitcoin deposit for long-term residency. Reference code and tests. Practice networks only.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "demo": "node scripts/demo.js",
+    "test": "node --test test/*.test.js",
+    "practice": "node scripts/practice.js",
+    "vectors": "node scripts/lock-vectors.js"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@scure/base": "2.5.1",
+    "@scure/bip32": "2.5.0"
+  },
+  "devDependencies": {
+    "@bitcoinerlab/miniscript": "2.0.1"
+  }
+}

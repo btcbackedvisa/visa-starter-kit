@@ -1,0 +1,21 @@
+{
+  "nation": "Example",
+  "version": 3,
+  "valid_from": "2027-03-01",
+  "places": 2000,
+  "term_months": 60,
+  "formula": {
+    "type": "geometric_mean_income",
+    "years": 1.0,
+    "reductions": { "qualification": 0.1, "shortage_job": 0.1 },
+    "price_source": "median of three published reference rates, 30 days"
+  },
+  "split": { "reserve": "1/4", "nation_later": "1/4", "returned": "1/2" },
+  "violations": ["see the published list, each item yes or no"],
+  "max_deposit_btc": 0.5,
+  "answer_days": 30,
+  "appeal_days": 60,
+  "public_comment_days": 60,
+  "migration": "nation co-signs a move to a new address type",
+  "signed_by": "fingerprints of two of three office keys"
+}
