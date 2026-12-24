@@ -1,6 +1,6 @@
 # Found a hole?
 
-Nothing here guards real money, so there is no secret to keep. A hole in the lock is the most useful thing you can bring us.
+Nothing here guards real money, so there is no secret to keep. A hole in the lock is the most useful thing you can find.
 
 - **The lock or the scripts:** open an issue. Best is a failing test, or the raw transaction that should have been refused.
 - **Anything that could hurt people today,** such as a harmful package or a leaked key: write to [@btcbackedvisa](https://x.com/btcbackedvisa) on X first and don't post the details in public.

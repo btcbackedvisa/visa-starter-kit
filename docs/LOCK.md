@@ -40,7 +40,7 @@ Part 3 without a spare key: the same, with only the R line between OP_NOTIF and 
 - **Lock test** (`npm test`)**:** 7 key holders, so 128 sets, at 3 moments, on 2 parts: 768 cases, tested with 5,055 real signing attempts. All as designed. Here one office stands for all its keys.
 - **Bitcoin Core's own script checker** (`test/bitcoin_core_check.py`)**:** 19,349 transactions, no disagreement. They come from the simulated people and from the lock test, which also tries the keys of the other part in every place.
 - **Second check, written separately in Python** (`test/independent_check.py`)**:** 512 sets of 9 keys, 3 moments, 3 scripts: 4,608 cases, no mismatch.
-- A Miniscript compiler reports all three scripts as sane and non-malleable and gives the same bytes as our code. The Python library embit gives the same scripts and addresses for all vectors below.
+- A Miniscript compiler reports all three scripts as sane and non-malleable and gives the same bytes as the code here. The Python library embit gives the same scripts and addresses for all vectors below.
 - This is not an outside security audit.
 
 ## Bad cases in plain words

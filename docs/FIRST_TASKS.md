@@ -10,7 +10,7 @@ Read [LOCK.md](LOCK.md) and try to move the returned share without the person, o
 
 ### 2. Run it on your computer (small)
 Run the demo, the tests and a signet run on your system.
-**Done when:** you have told us what was unclear or broken, or fixed it in the README.
+**Done when:** you have reported what was unclear or broken, or fixed it in the README.
 
 ### 3. Deposit calculator (small)
 A function that reads [a rule file](../examples/rules.example.json) and gives the deposit in sats. The example formula:
@@ -30,10 +30,10 @@ A schema for the rule file, one fixed way to turn it into bytes, and its SHA-256
 
 ### 5. Descriptors and PSBT (medium)
 Export both locked parts as wallet descriptors and build unsigned PSBT files (BIP 174) for each way to spend them.
-**Done when:** Bitcoin Core gives the same addresses as our [practice vectors](LOCK.md#practice-vectors-regtest-keys-made-from-public-labels-never-send-real-bitcoin) and can finish a payment on regtest.
+**Done when:** Bitcoin Core gives the same addresses as the [practice vectors](LOCK.md#practice-vectors-regtest-keys-made-from-public-labels-never-send-real-bitcoin) and can finish a payment on regtest.
 
 ### 6. Hardware wallet test (medium)
-Find out which devices can register and sign these scripts on a test network. We have not tested any device yet.
+Find out which devices can register and sign these scripts on a test network. No device has been tested yet.
 **Done when:** a table lists device, firmware, what worked and what didn't.
 
 ### 7. End dates after 2038 (medium)

@@ -30,7 +30,7 @@ for v in json.load(open(sys.argv[1])):
             )
         except pbk.ScriptVerifyException as e:
             sys.exit(f"checker could not run: {e}")
-    tally[("Core accepts" if ok else "Core refuses", "we say " + (v["why"] or "valid"))] += 1
+    tally[("Core accepts" if ok else "Core refuses", "this code says " + (v["why"] or "valid"))] += 1
     bad += ok != (v["why"] is None)
 for k, n in sorted(tally.items()):
     print(n, *k)

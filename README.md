@@ -80,7 +80,7 @@ You don't need to write code. Lawyers, designers, wallet experts and people who 
 | `scripts/demo.js` | The offline demo above |
 | `scripts/practice.js` | Your own run on signet |
 | `scripts/lock-vectors.js` | Prints the practice vectors in `docs/LOCK.md` |
-| `test/` | Our tests, a comparison with Bitcoin Core's script checker, and a second check in Python |
+| `test/` | The tests, a comparison with Bitcoin Core's script checker, and a second check in Python |
 | `examples/rules.example.json` | What a nation's rule file could look like |
 
 ## Do your own run on signet
@@ -103,6 +103,6 @@ Wait for one block between the steps. The network's clock runs behind yours, oft
 
 ## Licence
 
-[MIT](LICENSE): use it, change it, sell it. Libraries we use keep their own licences, see [THIRD_PARTY.md](THIRD_PARTY.md).
+[MIT](LICENSE): use it, change it, sell it. The libraries used here keep their own licences, see [THIRD_PARTY.md](THIRD_PARTY.md).
 
 This is an idea for discussion. It is not legal, financial or security advice, and not an offer.
