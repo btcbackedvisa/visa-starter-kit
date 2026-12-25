@@ -1,13 +1,14 @@
 // Prints practice keys, scripts and addresses: npm run vectors
 import { hex, address, payToScript, keyAt, wallet, hash160, shareScript, laterScript } from '../src/bitcoin.js';
 const person = wallet('demo person'),
+  spare = wallet('demo spare'),
   office = [1, 2, 3].map(k => wallet('demo office ' + k)),
   at = (r, p) => keyAt(r, p).pub;
 const K = {
-  A: at(person, "m/48'/1'/0'/2'/0/0"),
-  B: at(person, "m/48'/1'/0'/2'/0/1"),
+  A: at(spare, "m/48'/1'/0'/2'/0/0"),
+  B: at(spare, "m/48'/1'/0'/2'/0/1"),
   R: at(person, "m/48'/1'/1'/2'/0/0"),
-  H: at(wallet('demo spare'), "m/84'/1'/0'/0/0"),
+  H: at(spare, "m/84'/1'/0'/0/0"),
   N: office.map(o => at(o, "m/48'/1'/0'/2'/0/0")),
   O: office.map(o => at(o, "m/48'/1'/0'/2'/0/1")),
   M: office.map(o => at(o, "m/48'/1'/1'/2'/0/0")),

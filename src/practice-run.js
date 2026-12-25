@@ -32,20 +32,24 @@ const words = utf8ToBytes('bitcoin-backed visa: practice runs');
 export const BOARD = payToScript(concatBytes(Uint8Array.of(0x6a, words.length), words));
 
 export const newSecret = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+export const newRun = () => ({ secret: newSecret(), keys: 2 });
 
 // Everything about a run follows from its practice secret and its end time.
-export const open = ({ secret, end }) => {
+// keys: 2 puts A and B, the keys for leaving early, on the spare words. Runs saved before that have no such mark and keep their old keys.
+export const open = ({ secret, end, keys = 1 }) => {
+  if (keys !== 1 && keys !== 2) throw new Error('keys');
   if (!/^[0-9a-f]{64}$/.test(secret)) throw new Error('secret');
   if (!Number.isInteger(end) || end < 1.6e9 || end + SPARE_AFTER >= 2 ** 31) throw new Error('end');
   // In a real visa each of these is a different device with its own seed words.
   const root = who => HDKey.fromMasterSeed(sha256(concatBytes(hexToBytes(secret), utf8ToBytes(who))));
   const person = root('person'),
     spare = root('spare'),
+    leave = keys === 2 ? spare : person,
     office = [1, 2, 3].map(k => root('office ' + k));
   const K = {
     home: [0, 1].map(i => keyAt(person, `m/84'/1'/0'/0/${i}`)), // 0 receives the practice coins, 1 the returned share
-    A: keyAt(person, "m/48'/1'/0'/2'/0/0"),
-    B: keyAt(person, "m/48'/1'/0'/2'/0/1"),
+    A: keyAt(leave, "m/48'/1'/0'/2'/0/0"),
+    B: keyAt(leave, "m/48'/1'/0'/2'/0/1"),
     R: keyAt(person, "m/48'/1'/1'/2'/0/0"),
     H: keyAt(spare, "m/84'/1'/0'/0/0"),
     N: office.map(o => keyAt(o, "m/48'/1'/0'/2'/0/0")),
@@ -68,6 +72,7 @@ export const open = ({ secret, end }) => {
   return {
     secret,
     end,
+    keys,
     K,
     share,
     later,
@@ -102,8 +107,8 @@ export const deposit = (run, coins) => {
     );
   });
 };
-const part = (dep, vout) => ({ txid: txid(dep), vout, sat: dep.outs[vout].sat, spk: dep.outs[vout].spk });
-const one = (source, spk, lock) => withFee(fee => pay([source], [{ sat: source.coin.sat - fee, spk }], lock));
+export const part = (dep, vout) => ({ txid: txid(dep), vout, sat: dep.outs[vout].sat, spk: dep.outs[vout].spk });
+export const one = (source, spk, lock) => withFee(fee => pay([source], [{ sat: source.coin.sat - fee, spk }], lock));
 
 // Attempts that every node must refuse before the end.
 export const attempts = (run, dep) => {

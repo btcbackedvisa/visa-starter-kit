@@ -27,7 +27,7 @@ const stop = text => {
 const create = () => {
   if (existsSync(FILE))
     stop('practice-run.json exists already. Move it away first: it holds the keys of your last run.');
-  const r = { secret: V.newSecret(), made: now() };
+  const r = { ...V.newRun(), made: now() };
   save(r);
   console.log(`Ask a signet faucet for 10,000 practice sats (at least ${V.MIN}) to this address:\n`);
   console.log('   ' + V.open({ ...r, end: 2e9 }).addr.fund);

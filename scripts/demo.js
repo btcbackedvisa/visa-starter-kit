@@ -4,14 +4,17 @@ import { address } from '../src/bitcoin.js';
 
 const lock = new LockTest();
 const MOMENTS = ['before the end', 'after the end', 'a year later'];
+// Everyday words hold R. Spare words, kept elsewhere, hold A and H.
 const HOLDERS = [
-  ['The person, with both of their usual keys', ['A', 'R']],
-  ['The person, with the spare key only', ['H']],
+  ['The person, both sets of words', ['A', 'R', 'H']],
+  ['Everyday words only', ['R']],
+  ['Spare words only', ['A', 'H']],
+  ['Everyday words and all three offices', ['R', 'N1', 'N2', 'N3']],
   ['One office of the nation', ['N1']],
   ['Two offices', ['N1', 'N2']],
   ['All three offices and a stranger', ['N1', 'N2', 'N3', 'X']],
-  ['The person and one office', ['A', 'N1']],
-  ['The person and two offices', ['A', 'N1', 'N2']],
+  ['Spare words and one office', ['A', 'N1']],
+  ['Spare words and two offices', ['A', 'N1', 'N2']],
   ['A stranger', ['X']],
 ];
 

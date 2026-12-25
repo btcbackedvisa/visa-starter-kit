@@ -24,11 +24,13 @@ The demo tries different sets of keys with real signatures, offline, and shows w
 ```
 Returned share, for the person
 
-                                            before the end  after the end   a year later
-The person, with both of their usual keys   -               opens           opens
-The person, with the spare key only         -               -               opens
+                                            before the end  after the end   a year later    
+The person, both sets of words              -               opens           opens
+Everyday words only                         -               opens           opens
+Spare words only                            -               -               opens
+Everyday words and all three offices        -               opens           opens
 All three offices and a stranger            -               -               -
-The person and two offices                  opens           opens           opens
+Spare words and two offices                 opens           opens           opens
 ```
 
 Then run every case with `npm test`. It takes about half a minute.
@@ -43,7 +45,8 @@ One payment has three parts. The suggested split is a quarter, a quarter and a h
 | 2. Nation's later part | The person **and** two of the nation's three offices | Two of the three offices |
 | 3. Returned share | The person **and** two of the nation's three offices | The person alone |
 
-- The nation can't take the returned share, not even with a helper.
+- The nation can't take the returned share without the person's keys, not even with a helper.
+- The person has two sets of words. Stolen everyday words open nothing before the end. The spare words, kept in another place, are needed to leave early.
 - One dishonest office can do nothing alone.
 - Breaking a rule can end the visa. It moves no bitcoin, so a false accusation earns the nation nothing extra.
 

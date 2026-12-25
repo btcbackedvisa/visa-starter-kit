@@ -8,8 +8,8 @@ import { Ledger } from '../src/bitcoin.js';
 
 const END = 1800000000,
   vectors = [];
-const start = (secret, sat) => {
-  const run = V.open({ secret, end: END }),
+const start = (secret, sat, keys = 2) => {
+  const run = V.open({ secret, end: END, keys }),
     L = new Ledger();
   L.time = END - 1000;
   const c = L.issue(sat, run.spk.fund),
@@ -34,7 +34,7 @@ const check = (L, tx, want, name) => {
 test('runs from start to end, for different keys and amounts', () => {
   for (const sat of [V.MIN, 5000, 10000, 123457])
     for (let n = 0; n < 5; n++) {
-      const { run, L, dep } = start(V.newSecret(), sat);
+      const { run, L, dep } = start(V.newSecret(), sat, (n % 2) + 1);
       assert.match(run.addr.fund, /^tb1q/);
       check(L, dep, null, 'deposit');
       assert.equal(L.submit(dep), null);
@@ -61,6 +61,26 @@ test('runs from start to end, for different keys and amounts', () => {
   const file = join(tmpdir(), 'practice-vectors.json');
   writeFileSync(file, JSON.stringify(vectors));
   console.log('transactions', vectors.length, 'saved in', file);
+});
+test('the leave-early keys come from the spare words, and older runs keep their keys', () => {
+  const secret = V.newSecret(),
+    pubs = k => ['A', 'B', 'R', 'H'].map(x => V.hex(k[x].pub)),
+    now = V.open({ secret, end: END, keys: 2 }).K,
+    old = V.open({ secret, end: END }).K,
+    [nA, nB, nR, nH] = pubs(now),
+    [oA, oB, oR, oH] = pubs(old);
+  assert.ok(nA !== oA && nB !== oB, 'A and B moved');
+  assert.deepEqual([nR, nH], [oR, oH], 'R and H stayed');
+  assert.equal(V.newRun().keys, 2);
+  assert.throws(() => V.open({ secret, end: END, keys: 3 }));
+  // Everyday words with two offices, before the end: closed. Spare words with two offices: opens.
+  const start2 = start(secret, 10000, 2),
+    { run, L, dep } = start2,
+    share = k =>
+      V.one({ coin: V.part(dep, 2), script: run.share, keys: [run.K.N[0], run.K.N[1], k], path: 'both' }, run.spk.home, 0);
+  assert.equal(L.submit(dep), null);
+  for (const k of [run.K.R, old.A, old.B, run.K.home[0]]) check(L, share(k), 'person', 'everyday words and two offices');
+  check(L, share(run.K.A), null, 'spare words and two offices');
 });
 test('refuses bad input', () => {
   assert.throws(() => V.open({ secret: 'x', end: END }));

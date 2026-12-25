@@ -69,7 +69,7 @@ export class Simulation {
 
   // ---- wallets
   open(p) {
-    this.personal(p, wallet('person ' + p.i));
+    this.personal(p, 'person ' + p.i, 'spare ' + p.i);
     p.V = keyAt(this.reserveRoot, `m/84'/1'/0'/0/${p.i}`); // a fresh reserve address each time
     // Different child keys in the two parts: collecting one shows no key of the other
     const all = path => this.offices.map(o => keyAt(o, path));
@@ -84,15 +84,19 @@ export class Simulation {
             [0, 2],
             [1, 2],
           ][p.i % 3]; // the two offices that sign for this person
-    p.H = p.act === 'nospare' ? null : keyAt(wallet('spare ' + p.i), "m/84'/1'/0'/0/0"); // its own words, kept elsewhere
+    p.H = p.act === 'nospare' ? null : keyAt(wallet('spare ' + p.i), "m/84'/1'/0'/0/0"); // from the spare words
     p.X = keyAt(wallet('thief ' + p.i), "m/84'/1'/0'/0/0");
     p.T = stamp(p.ends);
     p.T2 = stamp(p.ends + WAIT);
     this.scripts(p);
   }
-  personal(p, root) {
-    p.A = keyAt(root, "m/48'/1'/0'/2'/0/0");
-    p.B = keyAt(root, "m/48'/1'/0'/2'/0/1");
+  // R comes from the everyday words. A and B, the keys for leaving early, come from the spare words, kept elsewhere.
+  // Without spare words everything comes from the everyday words.
+  personal(p, words, spareWords, n = 0) {
+    const root = wallet(words),
+      second = p.act === 'nospare' ? root : wallet(spareWords);
+    p.A = keyAt(second, `m/48'/1'/0'/2'/0/${2 * n}`);
+    p.B = keyAt(second, `m/48'/1'/0'/2'/0/${2 * n + 1}`);
     p.R = keyAt(root, "m/48'/1'/1'/2'/0/0");
     p.home = keyAt(root, "m/84'/1'/0'/0/0");
   }
@@ -179,7 +183,7 @@ export class Simulation {
     p.old = p.c3;
     p.oldScript = p.s3;
     p.oldR = p.R;
-    this.personal(p, wallet('person new ' + p.i));
+    this.personal(p, 'person new ' + p.i, 'spare ' + p.i, 1); // new everyday words, next keys of the spare words
     this.scripts(p);
     [p.c3, p.c2] = this.move(
       p,
@@ -245,8 +249,8 @@ export class Simulation {
         steal('grab2', ['A', 'R'], later(A, R, B), mine(c2));
         break;
       case 'thief':
-        steal('steal1', ['A'], share(A, A, A), X(c3));
-        steal('steal2', ['A', 'R'], share(B, R, A), X(c3));
+        steal('steal1', ['R'], share(R, R, R), X(c3)); // only the everyday words were stolen
+        steal('steal2', ['N', 'R'], share(N[a], N[b], R), X(c3));
         steal('steal3', ['R'], this.refund(p, c3, s3, R), X(c3));
         this.renew(p);
         break;
@@ -256,7 +260,7 @@ export class Simulation {
       case 'device': {
         // the same words give the same keys
         const was = [A, B, R].map(k => hex(k.pub)).join();
-        this.personal(p, wallet('person ' + p.i));
+        this.personal(p, 'person ' + p.i, 'spare ' + p.i);
         if ([p.A, p.B, p.R].map(k => hex(k.pub)).join() !== was) throw Error('restore failed');
         this.note(p, 'restored');
         break;
