@@ -71,7 +71,7 @@ test('the two locked parts share no key', () => {
   assert.equal(new Set(seen).size, seen.length);
 });
 
-test('the nation never gets more by ending a visa or refusing help', () => {
+test('the nation never gets more by ending residency or refusing help', () => {
   const s = all({ split: [1, 1, 4] }),
     got = act => {
       const p = s.people.find(x => x.act === act);

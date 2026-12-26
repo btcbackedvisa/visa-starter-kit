@@ -1,14 +1,14 @@
-# Bitcoin-backed visa
+# Bitcoin-backed residency
 
 An open idea, looking for builders: what if you could live in a country long term by locking bitcoin as a deposit?
 
 You read the nation's rules, sign them, and lock a deposit. Part of it goes to the nation. The rest comes back to you when the term ends, and nobody has to approve that. No company holds your coins.
 
-This repository holds the lock: the Bitcoin scripts, a simulation of a whole term, and the tests. "Visa" means an immigration visa here, not a payment card.
+This repository holds the lock: the Bitcoin scripts, a simulation of a whole term, and the tests. "Residency" means permission to live in a country for the long term.
 
-Website: [bitcoinbackedvisa.com](https://bitcoinbackedvisa.com)
+Website: [bitcoinbackedresidency.com](https://bitcoinbackedresidency.com)
 
-> **Practice networks only.** No nation has adopted this, nobody can apply, and no outside expert has reviewed the code. Never use it with real bitcoin. If someone asks you to pay for this visa today, do not pay.
+> **Practice networks only.** No nation has adopted this, nobody can apply, and no outside expert has reviewed the code. Never use it with real bitcoin. If someone asks you to pay for this residency today, do not pay.
 
 ## Try to break the lock
 
@@ -48,9 +48,9 @@ One payment has three parts. The suggested split is a quarter, a quarter and a h
 - The nation can't take the returned share without the person's keys, not even with a helper.
 - The person has two sets of words. Stolen everyday words open nothing before the end. The spare words, kept in another place, are needed to leave early.
 - One dishonest office can do nothing alone.
-- Breaking a rule can end the visa. It moves no bitcoin, so a false accusation earns the nation nothing extra.
+- Breaking a rule can end the residency. It moves no bitcoin, so a false accusation earns the nation nothing extra.
 
-The lock guards the deposit. It can't judge whether a visa was ended fairly. That needs laws, appeals and public records.
+The lock guards the deposit. It can't judge whether a residency was ended fairly. That needs laws, appeals and public records.
 
 Scripts, keys, bad cases and test vectors: [docs/LOCK.md](docs/LOCK.md)
 
@@ -60,8 +60,8 @@ Scripts, keys, bad cases and test vectors: [docs/LOCK.md](docs/LOCK.md)
 |---|---|
 | Lock scripts (P2WSH, written in Miniscript) | Done, tested by this project only |
 | Simulation of a whole term, with 19 behaviours | Done |
-| Deposit, refused cheats and refund on signet | Done, see [the run](https://bitcoinbackedvisa.com/practice/) |
-| Rule file and deposit calculator as a library | Not started, small demo on [the website](https://bitcoinbackedvisa.com/build/) |
+| Deposit, refused cheats and refund on signet | Done, see [the run](https://bitcoinbackedresidency.com/practice/) |
+| Rule file and deposit calculator as a library | Not started, small demo on [the website](https://bitcoinbackedresidency.com/build/) |
 | Hardware wallet support (PSBT, descriptors) | Not started |
 | App for the applicant, app for the nation | Not started |
 | Public audit page | Not started |
@@ -101,8 +101,8 @@ Wait for one block between the steps. The network's clock runs behind yours, oft
 
 ## Read more
 
-- [White paper](https://bitcoinbackedvisa.com/bitcoin-backed-visa-white-paper.pdf): why
-- [Technical white paper](https://bitcoinbackedvisa.com/bitcoin-backed-visa-technical-white-paper.pdf): how, in detail
+- [White paper](https://bitcoinbackedresidency.com/bitcoin-backed-residency-white-paper.pdf): why
+- [Technical white paper](https://bitcoinbackedresidency.com/bitcoin-backed-residency-technical-white-paper.pdf): how, in detail
 
 ## Licence
 

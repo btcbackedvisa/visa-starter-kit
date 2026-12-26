@@ -1,4 +1,4 @@
-// The visa rules described in docs/LOCK.md and the technical white paper, played month by month with practice wallets.
+// The residency rules described in docs/LOCK.md and the technical white paper, played month by month with practice wallets.
 import {
   wallet,
   keyAt,
@@ -288,7 +288,7 @@ export class Simulation {
     if (p.act === 'break') {
       this.set(p, 'ended');
       this.note(p, 'confirmed');
-    } // the visa ends, no Bitcoin moves
+    } // the residency ends, no Bitcoin moves
   }
   finish(p) {
     const now = p.T,

@@ -49,8 +49,8 @@ Part 3 without a spare key: the same, with only the R line between OP_NOTIF and 
 - **One office loses its key:** the other two still sign. Replace the key soon, because losing a second one stops early exits and leaves the nation's later part locked for ever. The person's share is not affected.
 - **Two or three offices without the person:** they cannot open the returned share, before or after the end. A helper changes nothing.
 - **Two dishonest offices together with the person:** they could release the nation's later part early. That harms the nation, not the person.
-- **Broken rule:** the visa ends. No Bitcoin moves. The returned share still goes back at the end. The nation gets no extra Bitcoin.
-- **Unfair end of a visa:** still possible. The nation keeps its own two parts, as it would anyway. Splitting the key does not change this. Appeals, public records and a larger returned share reduce the harm.
+- **Broken rule:** the residency ends. No Bitcoin moves. The returned share still goes back at the end. The nation gets no extra Bitcoin.
+- **Unfair end of residency:** still possible. The nation keeps its own two parts, as it would anyway. Splitting the key does not change this. Appeals, public records and a larger returned share reduce the harm.
 - **The nation refuses or disappears:** no early exit and no change of keys. The person waits until T and collects alone.
 - **Pressure:** the nation could ask for a cut in return for an early signature. The person can always say no and wait.
 - **Lost device, words safe:** restore the words.

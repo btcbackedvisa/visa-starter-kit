@@ -1,4 +1,4 @@
-// One practice run of the visa lock on signet, Bitcoin's public practice network. Coins there are worth nothing.
+// One practice run of the residency lock on signet, Bitcoin's public practice network. Coins there are worth nothing.
 // The scripts come from ./bitcoin.js and are described in ../docs/LOCK.md.
 import {
   hex,
@@ -40,7 +40,7 @@ export const open = ({ secret, end, keys = 1 }) => {
   if (keys !== 1 && keys !== 2) throw new Error('keys');
   if (!/^[0-9a-f]{64}$/.test(secret)) throw new Error('secret');
   if (!Number.isInteger(end) || end < 1.6e9 || end + SPARE_AFTER >= 2 ** 31) throw new Error('end');
-  // In a real visa each of these is a different device with its own seed words.
+  // In real use each of these is a different device with its own seed words.
   const root = who => HDKey.fromMasterSeed(sha256(concatBytes(hexToBytes(secret), utf8ToBytes(who))));
   const person = root('person'),
     spare = root('spare'),

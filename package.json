@@ -1,5 +1,5 @@
 {
-  "name": "bitcoin-backed-visa",
+  "name": "bitcoin-backed-residency",
   "version": "0.1.0",
   "description": "A time-locked Bitcoin deposit for long-term residency. Reference code and tests. Practice networks only.",
   "private": true,

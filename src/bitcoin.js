@@ -1,4 +1,4 @@
-// A small, readable piece of Bitcoin: keys, SegWit v0 transactions and the script rules this visa needs.
+// A small, readable piece of Bitcoin: keys, SegWit v0 transactions and the script rules this residency needs.
 // Practice use only. The signature maths comes from the audited open-source noble library.
 import { secp256k1 } from '@noble/curves/secp256k1.js';
 import { sha256 } from '@noble/hashes/sha2.js';
